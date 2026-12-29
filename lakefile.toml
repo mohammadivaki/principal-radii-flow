@@ -1,0 +1,22 @@
+name = "principal_radii_flow"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["RadiiFlow"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[require]]
+name = "christoffel_minkowski_flows"
+git = "https://github.com/mohammadivaki/christoffel-minkowski-flows.git"
+rev = "e518bbe000a462e6dac9d06202b9f852d061632e"
+
+[[lean_lib]]
+name = "RadiiFlow"
