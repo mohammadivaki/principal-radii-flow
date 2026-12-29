@@ -51,7 +51,7 @@ The declarations below belong to the namespace `RadiiFlow`. [RadiiFlow.lean](Rad
 1. **Abstract and p. 9.** For the weight in Example 4.1, the tensor in (2.3) has a negative eigenvalue at the equator. Its meridional eigenvalue there is $-1/2$. The [transverse eigenvalue](RadiiFlow/LossTransverse.lean) is $3/2+\sin^2\theta>0$ everywhere. Thus “negative definite at some point” should read “has a negative eigenvalue at some point.”
 2. **Lemma 2.7, pp. 10–11.** In the first proof the mixed term has coefficient $2(2-p)/(k+1)^2$. Hence the two terms in the square should be subtracted. Inside the braces on p. 10, the coefficient of $-\varphi_s^2/\varphi$ should be $(p+k-2)/(p+k-1)$, as on p. 11. The resulting term is nonnegative for $p\ge2$, and the proof continues with (2.3).
 3. **Lemma 2.7, p. 11.** If $\lambda_i\ge L^{-1}$ for every $i$, the normalization of $\sigma_k$ gives $(k/n)L^{1-k}\max_i\lambda_i\le\sigma_k$. The factor $k/n$ changes only the constant.
-4. **Remark 2.8(3), p. 13.** If $a\le h\le b$, then $a^{k+1}\le\eta\int_{\mathbb S^n}\varphi^{-1}\,dx/\omega_n\le b^{k+1}$. The bounds in the paper hold after [rescaling the weight](RadiiFlow/EntropyWeight.lean) so that $\int_{\mathbb S^n}\varphi^{-1}\,dx=\omega_n$. This changes only the time scale.
+4. **Remark 2.8(3), p. 13.** If $a\le h\le b$, then $a^{k+1}\le\eta\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx/\omega_n\le b^{k+1}$. The bounds in the paper hold after [rescaling the weight](RadiiFlow/EntropyWeight.lean) so that $\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx=\omega_n$. This changes only the time scale.
 
 ## Build and Verification
 
