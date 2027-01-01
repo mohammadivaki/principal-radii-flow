@@ -50,7 +50,7 @@ The declarations below belong to the namespace `RadiiFlow`. [RadiiFlow.lean](Rad
 
 ### 1. Abstract and p. 9
 
-For the weight in Example 4.1, the tensor in (2.3) has a negative eigenvalue at the equator. Its meridional eigenvalue there is $-1/2$. The [transverse eigenvalue](RadiiFlow/LossTransverse.lean) is $3/2+\sin^2\theta\gt 0$ everywhere. Thus “negative definite at some point” should read “has a negative eigenvalue at some point.”
+“negative definite at some point” should read “has a negative eigenvalue at some point.”
 
 ### 2. Lemma 2.7, pp. 10–11
 
@@ -64,13 +64,7 @@ as on p. 11. The resulting term is nonnegative for $p\geq 2$, and the proof cont
 
 ### 3. Lemma 2.7, p. 11
 
-If $\lambda_i\geq L^{-1}$ for every $i$, the normalization of $\sigma_k$ yields
-
-$$
-\frac{k}{n}L^{1-k}\max_i\lambda_i\leq \sigma_k.
-$$
-
-The factor $k/n$ changes only the constant.
+If $\lambda_i\geq L^{-1}$ for every $i$, the normalization of $\sigma_k$ yields $\frac{k}{n}L^{1-k}\max_i\lambda_i\leq \sigma_k$. The factor $k/n$ changes only the constant.
 
 ### 4. Remark 2.8(3), p. 13
 
