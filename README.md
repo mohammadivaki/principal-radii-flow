@@ -68,19 +68,7 @@ If $\lambda_i\geq L^{-1}$ for every $i$, the normalization of $\sigma_k$ yields 
 
 ### 4. Remark 2.8(3), p. 13
 
-If $a\leq h\leq b$, then
-
-$$
-a^{k+1}\leq \frac{\eta}{\omega_n}\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx\leq b^{k+1}.
-$$
-
-The bounds in the paper hold after [rescaling the weight](RadiiFlow/EntropyWeight.lean) to satisfy
-
-$$
-\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx=\omega_n.
-$$
-
-This changes only the time scale.
+In Remark 2.8(3), we may assume without loss of generality that $\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx=\omega_n$, since multiplying $\varphi$ by a positive constant changes only the time scale of the flow.
 
 ## Build and Verification
 
