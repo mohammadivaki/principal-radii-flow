@@ -54,7 +54,7 @@ The declarations below belong to the namespace `RadiiFlow`. [RadiiFlow.lean](Rad
 
 ### 2. Lemma 2.7, pp. 10–11
 
-In the first proof the mixed term has coefficient $2(2-p)/(k+1)^2$. Hence the two terms in the square should be subtracted. Inside the braces on p. 10, the coefficient of $-\varphi_s^2/\varphi$ should be $\frac{p+k-2}{p+k-1}$, as on p. 11. The resulting term is nonnegative for $p\geq 2$, and the proof continues with (2.3).
+In the first proof the mixed term has coefficient $2(2-p)/(k+1)^2$. Hence the two terms in the square should be subtracted. Inside the braces on p. 10, the coefficient of $-\varphi_s^2/\varphi$ should be $(p+k-2)/(p+k-1)$, as on p. 11. The resulting term is nonnegative for $p\geq 2$, and the proof continues with (2.3).
 
 ### 3. Lemma 2.7, p. 11
 
