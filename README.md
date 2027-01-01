@@ -17,10 +17,10 @@ Lean 4 (`v4.37.0`) formalization of *Deforming a hypersurface by principal radii
 
 ## Architecture
 
-- [**Theorem 1.1**](RadiiFlow/MainTheorems.lean) · For $1\le k<n$ and $p\ge k+1$, assume (2.3). The solution of (1.1) exists for all time and is unique. The rescaled hypersurfaces converge smoothly to a strictly convex solution of (1.5).
-- [**Theorem 1.2**](RadiiFlow/GaussTheorem.lean) · For $k=n$ and $p\ge n+1$, the same conclusion holds for every smooth positive $\varphi$.
-- [**Theorem 1.3**](RadiiFlow/MainTheorems.lean) · For $p>2$ and $\varphi=1$, the rescaled hypersurfaces converge smoothly to the unit sphere.
-- [**Example 4.1**](RadiiFlow/Example.lean) · For $k<n$ and $p+k-1>0$, a rotationally symmetric weight and a strictly convex initial hypersurface yield a solution whose curvature becomes unbounded in finite time.
+- [**Theorem 1.1**](RadiiFlow/MainTheorems.lean) · For $1\leq k\lt n$ and $p\geq k+1$, assume (2.3). The solution of (1.1) exists for all time and is unique. The rescaled hypersurfaces converge smoothly to a strictly convex solution of (1.5).
+- [**Theorem 1.2**](RadiiFlow/GaussTheorem.lean) · For $k=n$ and $p\geq n+1$, the same conclusion holds for every smooth positive $\varphi$.
+- [**Theorem 1.3**](RadiiFlow/MainTheorems.lean) · For $p\gt 2$ and $\varphi=1$, the rescaled hypersurfaces converge smoothly to the unit sphere.
+- [**Example 4.1**](RadiiFlow/Example.lean) · For $k\lt n$ and $p+k-1\gt 0$, a rotationally symmetric weight and a strictly convex initial hypersurface yield a solution whose curvature becomes unbounded in finite time.
 
 The initial hypersurface is a smooth embedding of the sphere with positive second fundamental form. Positivity of its support function expresses that the origin lies in the interior. [The equation](RadiiFlow/MotionSurface.lean) uses fixed material labels. [Smooth convergence](RadiiFlow/SurfaceLimit.lean) means uniform convergence of the support functions and inverse Gauss maps with all their derivatives after the dilation in (1.2).
 
@@ -33,11 +33,11 @@ The declarations below belong to the namespace `RadiiFlow`. [RadiiFlow.lean](Rad
 
 - **§1** · [The flow and its support function](RadiiFlow/Basic.lean), [short-time existence and uniqueness](RadiiFlow/ShortTime.lean), [the normal parametrization](RadiiFlow/Motion.lean), [the change of time](RadiiFlow/NormalizedPath.lean) and [equations (1.5) and (1.6)](RadiiFlow/Solitons.lean). The elementary symmetric functions satisfy $\sigma_k(1,\ldots,1)=1$.
 - **§1, pp. 4–5** · [Preservation of (ii) and (iii)](RadiiFlow/Rotational.lean) for rotationally symmetric data. In the [integral identity](RadiiFlow/RotationalIntegral.lean), the coefficient is $k/n$ for $\sigma_k$ and $\binom{n-1}{k-1}$ for the ordinary elementary symmetric polynomial.
-- **Lemmas 2.1 and 2.2** · [First variation and monotonicity](RadiiFlow/EntropySphere.lean) and [bounds on $\eta$](RadiiFlow/EntropyEta.lean). The proof includes $p=0$ in Lemma 2.1 and uses the mixed-volume comparison in footnote 4 for Lemma 2.2.
+- **Lemmas 2.1 and 2.2** · [First variation and monotonicity](RadiiFlow/EntropySphere.lean) and [bounds](RadiiFlow/EntropyEta.lean) on $\eta$. The proof includes $p=0$ in Lemma 2.1 and uses the mixed-volume comparison in footnote 4 for Lemma 2.2.
 - **Lemma 2.3** · [Evolution of the radii matrix and its inverse](RadiiFlow/EvolutionTensor.lean), [the scalar equations](RadiiFlow/Parabolic.lean) and [the squared distance](RadiiFlow/EstimatesDistance.lean).
 - **Lemmas 2.4–2.6** · [Bounds on the speed divided by the support](RadiiFlow/UniformRate.lean), [the gradient estimate and bounds on the support and density](RadiiFlow/EstimatesClassical.lean).
 - **Lemma 2.7** · The [first proof](RadiiFlow/FirstProof.lean) applies the maximum principle to the largest eigenvalue of $r^{ij}/h$. The [second proof](RadiiFlow/EstimatesComplete.lean) uses a lower support for $h\lambda_1$. Both use [inverse concavity](RadiiFlow/EstimatesInverse.lean) and [completion of the square](RadiiFlow/EstimatesSquare.lean). Lean proves [(2.4)](RadiiFlow/LowerSupport.lean) for smooth lower supports. Theorem 1.1 uses the second proof with a constant lower support.
-- **Remark 2.8** · [Mixed-volume comparison](RadiiFlow/EntropyComparison.lean), [curvature bounds](RadiiFlow/EstimatesStandaloneFlow.lean), [the alternative proof of Lemma 2.2](RadiiFlow/RemarkCritical.lean) and [the direct argument for $k=1$](RadiiFlow/Remark.lean).
+- **Remark 2.8** · [Mixed-volume comparison](RadiiFlow/EntropyComparison.lean), [curvature bounds](RadiiFlow/EstimatesStandaloneFlow.lean), [the alternative proof of Lemma 2.2](RadiiFlow/RemarkCritical.lean) and [the direct argument](RadiiFlow/Remark.lean) for $k=1$.
 - **Lemmas 2.9 and 2.10** · [Lower and upper bounds on the density](RadiiFlow/EstimatesStandaloneFlow.lean). The second estimate starts from bounds on $\rho^2$.
 - **Remark 2.11** · [The speed estimate](RadiiFlow/GeneralFlow.lean) for a positive elliptic homogeneous function satisfying the quadratic inequality, and [the sufficient conditions](RadiiFlow/GeneralCriteria.lean) from inverse concavity or pinching.
 - **§3** · [Theorem 1.1](RadiiFlow/UniformBounds.lean) uses (2.3). For [Theorem 1.2](RadiiFlow/GaussUniform.lean), the weighted curvature estimate uses the largest principal curvature in place of the norm of the second fundamental form in [21, Lemma 8]. [Theorem 1.3](RadiiFlow/EstimatesGeneral.lean) uses [reflection](RadiiFlow/Reflection.lean) and the two nonhomogeneous test functions.
@@ -50,19 +50,43 @@ The declarations below belong to the namespace `RadiiFlow`. [RadiiFlow.lean](Rad
 
 ### 1. Abstract and p. 9
 
-For the weight in Example 4.1, the tensor in (2.3) has a negative eigenvalue at the equator. Its meridional eigenvalue there is $-1/2$. The [transverse eigenvalue](RadiiFlow/LossTransverse.lean) is $3/2+\sin^2\theta>0$ everywhere. Thus “negative definite at some point” should read “has a negative eigenvalue at some point.”
+For the weight in Example 4.1, the tensor in (2.3) has a negative eigenvalue at the equator. Its meridional eigenvalue there is $-1/2$. The [transverse eigenvalue](RadiiFlow/LossTransverse.lean) is $3/2+\sin^2\theta\gt 0$ everywhere. Thus “negative definite at some point” should read “has a negative eigenvalue at some point.”
 
 ### 2. Lemma 2.7, pp. 10–11
 
-In the first proof the mixed term has coefficient $2(2-p)/(k+1)^2$. Hence the two terms in the square should be subtracted. Inside the braces on p. 10, the coefficient of $-\varphi_s^2/\varphi$ should be $(p+k-2)/(p+k-1)$, as on p. 11. The resulting term is nonnegative for $p\ge2$, and the proof continues with (2.3).
+In the first proof the mixed term has coefficient $2(2-p)/(k+1)^2$. Hence the two terms in the square should be subtracted. Inside the braces on p. 10, the coefficient of $-\varphi_s^2/\varphi$ should be
+
+$$
+\frac{p+k-2}{p+k-1},
+$$
+
+as on p. 11. The resulting term is nonnegative for $p\geq 2$, and the proof continues with (2.3).
 
 ### 3. Lemma 2.7, p. 11
 
-If $\lambda_i\ge L^{-1}$ for every $i$, the normalization of $\sigma_k$ yields $(k/n)L^{1-k}\max_i\lambda_i\le\sigma_k$. The factor $k/n$ changes only the constant.
+If $\lambda_i\geq L^{-1}$ for every $i$, the normalization of $\sigma_k$ yields
+
+$$
+\frac{k}{n}L^{1-k}\max_i\lambda_i\leq \sigma_k.
+$$
+
+The factor $k/n$ changes only the constant.
 
 ### 4. Remark 2.8(3), p. 13
 
-If $a\le h\le b$, then $a^{k+1}\le\eta\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx/\omega_n\le b^{k+1}$. The bounds in the paper hold after [rescaling the weight](RadiiFlow/EntropyWeight.lean) so that $\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx=\omega_n$. This changes only the time scale.
+If $a\leq h\leq b$, then
+
+$$
+a^{k+1}\leq \frac{\eta}{\omega_n}\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx\leq b^{k+1}.
+$$
+
+The bounds in the paper hold after [rescaling the weight](RadiiFlow/EntropyWeight.lean) to satisfy
+
+$$
+\int_{\mathbb{S}^n}\varphi^{-1}\thinspace dx=\omega_n.
+$$
+
+This changes only the time scale.
 
 ## Build and Verification
 
